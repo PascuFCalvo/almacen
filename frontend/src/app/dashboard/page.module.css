@@ -1,0 +1,50 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.cardTitle {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 13px;
+  color: #888;
+}
+
+.cardNumber {
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* title variant: smaller, with top margin */
+.sectionTitle {
+  margin: 32px 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+/* title variant: smaller, no extra top margin */
+.sectionTitleInline {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+}
+
+.mt32 {
+  margin-top: 32px;
+}
+
+.typeBadge {
+  font-weight: 600;
+  font-size: 13px;
+}

@@ -1,0 +1,144 @@
+.headerCard {
+  margin: 12px 0 20px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.editingRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.editInput {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 20px;
+  font-weight: 700;
+  outline: none;
+  flex: 1;
+}
+
+.stats {
+  display: flex;
+  gap: 32px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statValue {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #888;
+}
+
+.section {
+  border-radius: 0 8px 8px 8px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.sectionTitle {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+.addMemberForm {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.roleSelect {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  font-size: 12px;
+}
+
+.locationsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.locationChip {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid;
+  font-family: monospace;
+}
+
+.moreBtn {
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #555;
+  border: 1px dashed #ccc;
+  background-color: #fafafa;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.lostCodesWarning {
+  margin-bottom: 16px;
+}
+
+.lostCodesList {
+  margin-top: 8px;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.viewToggle {
+  display: flex;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.toggleBtn {
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  background: white;
+  color: #64748b;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toggleBtn:not(:last-child) {
+  border-right: 1px solid #d1d5db;
+}
+
+.toggleActive {
+  background: #1e293b;
+  color: white;
+}

@@ -1,0 +1,45 @@
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.small {
+  padding: 2px 6px;
+  font-size: 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.default {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.blue {
+  background-color: #eff6ff;
+  color: #2563eb;
+}
+
+.green {
+  background-color: #f0fdf4;
+  color: #15803d;
+}
+
+.red {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.yellow {
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+.purple {
+  background-color: #faf5ff;
+  color: #7c3aed;
+}

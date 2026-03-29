@@ -1,0 +1,60 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #555;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.layoutCard {
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  background: none;
+}
+
+.layoutDesc {
+  font-size: 11px;
+  color: #888;
+}
+
+.configGrid {
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.addItemBtn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px dashed #ccc;
+  background-color: #fafafa;
+  font-size: 13px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.summary {
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  font-size: 14px;
+}

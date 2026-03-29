@@ -1,0 +1,39 @@
+.alert {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.error {
+  background-color: #fee;
+  color: #c00;
+}
+
+.warning {
+  background-color: #fffbeb;
+  color: #92400e;
+}
+
+.info {
+  background-color: #f0f9ff;
+  color: #0369a1;
+}
+
+.success {
+  background-color: #f0fdf4;
+  color: #15803d;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  line-height: 1;
+}

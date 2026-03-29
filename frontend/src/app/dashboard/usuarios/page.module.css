@@ -1,0 +1,13 @@
+.search-bar {
+  margin-bottom: 16px;
+}
+
+.loading {
+  text-align: center;
+  color: #888;
+  padding: 40px 0;
+}
+
+.name {
+  font-weight: 500;
+}

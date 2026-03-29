@@ -1,0 +1,34 @@
+.header {
+  margin-bottom: 24px;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #888;
+}
+
+.backLink {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #888;
+  text-decoration: none;
+}
+
+.backLink:hover {
+  color: #555;
+}

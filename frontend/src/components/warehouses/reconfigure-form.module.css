@@ -1,0 +1,27 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.configGrid {
+  align-items: end;
+  margin-bottom: 12px;
+}
+
+.addItemBtn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px dashed #ccc;
+  background-color: #fafafa;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.summary {
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #f0f9ff;
+  color: #0369a1;
+  font-size: 14px;
+}
