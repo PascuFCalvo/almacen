@@ -188,6 +188,61 @@ npm run seed:reset --workspace=backend   # Reset + seed
 | `stock_exit` | Salida de stock (expedicion) |
 | `stock_moved` | Movimiento entre ubicaciones |
 
+## Despliegue
+
+### Frontend (Vercel)
+
+1. Importa el repositorio en [vercel.com](https://vercel.com)
+2. Configura:
+   - **Framework Preset:** Next.js
+   - **Root Directory:** `frontend`
+3. Anade las variables de entorno:
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-anon-key
+   NEXT_PUBLIC_API_URL=https://tu-backend.railway.app/api
+   ```
+
+4. Deploy — Vercel detecta Next.js automaticamente
+
+### Backend (Railway)
+
+1. Crea un nuevo proyecto en [railway.app](https://railway.app)
+2. Conecta el repositorio de GitHub
+3. Configura:
+   - **Root Directory:** `backend`
+   - **Build Command:** `npm run build`
+   - **Start Command:** `npm start`
+4. Anade las variables de entorno:
+
+   ```env
+   PORT=3001
+   SUPABASE_URL=https://tu-proyecto.supabase.co
+   SUPABASE_ANON_KEY=tu-anon-key
+   SUPABASE_SERVICE_ROLE_KEY=tu-service-role-key
+   ```
+
+5. Railway asigna un dominio publico automaticamente
+
+### Base de datos (Supabase)
+
+La base de datos ya esta alojada en Supabase. Solo necesitas:
+
+1. Ejecutar las migraciones (001-008) en el SQL Editor
+2. Verificar que RLS esta habilitado en todas las tablas
+3. Copiar las claves del proyecto (Settings > API) a las variables de entorno
+
+### Alternativas
+
+| Servicio | Frontend | Backend |
+| -------- | -------- | ------- |
+| Vercel | Si | No (solo serverless) |
+| Railway | Si | Si |
+| Render | Si | Si (free tier disponible) |
+| Fly.io | Si | Si |
+| Netlify | Si (con adaptador) | No |
+
 ## Arquitectura
 
 - **MVC** — Separacion Modelo-Vista-Controlador
