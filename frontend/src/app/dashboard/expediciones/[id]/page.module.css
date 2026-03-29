@@ -1,0 +1,100 @@
+.meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.metaItem {
+  font-size: 13px;
+  color: #666;
+}
+
+.metaLabel {
+  font-weight: 600;
+  color: #333;
+  margin-right: 4px;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.linesSection {
+  margin-top: 24px;
+}
+
+.linesTitle {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111;
+}
+
+.qtyInput {
+  width: 80px;
+  padding: 4px 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.qtyMatch {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.qtyMismatch {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.qtyPending {
+  color: #d97706;
+  font-size: 12px;
+}
+
+.completeSection {
+  margin-top: 24px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.completeTitle {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111;
+}
+
+.summary {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+}
+
+.summaryIssues {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.summaryTitle {
+  font-weight: 700;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.summaryLine {
+  font-size: 13px;
+  color: #555;
+  margin: 2px 0;
+}

@@ -1,0 +1,16 @@
+.filterRow { display: flex; gap: 12px; margin-bottom: 16px; align-items: center; flex-wrap: wrap; }
+.batchNumber { font-family: monospace; font-weight: 700; color: #111; }
+.productName { font-size: 13px; color: #555; }
+.sku { font-family: monospace; font-size: 12px; color: #888; }
+.date { font-size: 13px; color: #888; }
+.expiring { color: #dc2626; font-weight: 600; }
+.expiringWarning { color: #d97706; font-weight: 600; }
+.ok { color: #16a34a; }
+.qty { font-weight: 700; }
+.loading { text-align: center; color: #888; padding: 40px; }
+.tabs { margin-bottom: 16px; }
+.createForm { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; padding: 16px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; }
+.summaryGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.summaryCard { text-align: center; }
+.summaryNumber { font-size: 32px; font-weight: 700; margin: 0 0 4px; }
+.summaryLabel { font-size: 13px; color: #888; margin: 0; }

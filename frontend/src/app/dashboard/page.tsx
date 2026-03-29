@@ -6,6 +6,7 @@ import { useAuthStore } from "@/stores/auth.store";
 import { useProductsStore } from "@/stores/products.store";
 import { useWarehousesStore } from "@/stores/warehouses.store";
 import { useMovementsStore, MOVEMENT_COLORS, MOVEMENT_LABELS } from "@/stores/movements.store";
+import { useAlertsStore } from "@/stores/alerts.store";
 import { PageHeader, Card, TableWrapper, Table, Th, Tr, Td, TableEmpty } from "@/components/ui";
 import styles from "./page.module.css";
 
@@ -15,17 +16,19 @@ export default function DashboardPage() {
   const { products, fetchProducts } = useProductsStore();
   const { warehouses, fetchWarehouses } = useWarehousesStore();
   const { movements, fetchMovements } = useMovementsStore();
+  const { data: alertsData, fetchAlerts } = useAlertsStore();
 
   useEffect(() => {
     fetchProducts();
     fetchWarehouses();
     fetchMovements();
-  }, [fetchProducts, fetchWarehouses, fetchMovements]);
+    fetchAlerts();
+  }, [fetchProducts, fetchWarehouses, fetchMovements, fetchAlerts]);
 
   const totalProducts = products.length;
   const totalWarehouses = warehouses.length;
   const recentMovements = movements.slice(0, 5);
-  const lowStock = products.filter((p) => p.min_stock > 0 && p.total_stock < p.min_stock).length;
+  const alertCount = alertsData?.total ?? 0;
 
   return (
     <div>
@@ -87,16 +90,16 @@ export default function DashboardPage() {
             <p className={styles.cardDesc}>Entradas, salidas y traslados</p>
           </Card>
         </Link>
-        <Link href="/dashboard/productos?filter=low-stock" style={{ textDecoration: "none" }}>
+        <Link href="/dashboard/alertas" style={{ textDecoration: "none" }}>
           <Card>
             <p
               className={styles.cardNumber}
-              style={{ color: lowStock > 0 ? "#e53e3e" : "#38a169" }}
+              style={{ color: alertCount > 0 ? "#e53e3e" : "#38a169" }}
             >
-              {lowStock}
+              {alertCount}
             </p>
-            <h3 className={styles.cardTitle}>Stock bajo</h3>
-            <p className={styles.cardDesc}>Productos bajo minimo</p>
+            <h3 className={styles.cardTitle}>Alertas stock</h3>
+            <p className={styles.cardDesc}>Productos fuera de rango</p>
           </Card>
         </Link>
       </div>

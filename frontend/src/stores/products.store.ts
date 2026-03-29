@@ -16,7 +16,10 @@ export interface Product {
   weight: number | null;
   dimensions: string | null;
   min_stock: number;
+  max_stock: number;
   total_stock: number;
+  reserved_stock: number;
+  available_stock: number;
   image_url: string | null;
   created_at: string;
   categories?: { name: string } | null;
@@ -50,6 +53,9 @@ interface ProductsState {
   addToLocation: (productId: string, locationId: string, warehouseId: string, quantity: number) => Promise<boolean>;
   updateQuantity: (productId: string, inventoryId: string, quantity: number) => Promise<boolean>;
   removeFromLocation: (productId: string, inventoryId: string) => Promise<boolean>;
+
+  fetchTimeline: (productId: string, params?: { type?: string; from?: string; to?: string }) => Promise<any[]>;
+  fetchSuggestedLocations: (productId: string, warehouseId: string) => Promise<any[]>;
 
   clearError: () => void;
   clearSelected: () => void;
@@ -148,6 +154,25 @@ export const useProductsStore = create<ProductsState>((set, get) => ({
     if (!res.ok) { set({ error: "Error al quitar" }); return false; }
     await get().fetchInventory(productId);
     return true;
+  },
+
+  fetchTimeline: async (productId, params?) => {
+    const headers = await authHeaders();
+    const query = new URLSearchParams();
+    if (params?.type) query.set("type", params.type);
+    if (params?.from) query.set("from", params.from);
+    if (params?.to) query.set("to", params.to);
+    const res = await fetch(`${API_URL}/products/${productId}/timeline?${query}`, { headers });
+    if (!res.ok) return [];
+    return res.json();
+  },
+
+  fetchSuggestedLocations: async (productId, warehouseId) => {
+    const headers = await authHeaders();
+    const res = await fetch(`${API_URL}/products/${productId}/suggest-location?warehouse_id=${warehouseId}`, { headers });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return data.suggestions || [];
   },
 
   clearError: () => set({ error: null }),

@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useProductsStore, ProductUnit } from "@/stores/products.store";
 import { useCategoriesStore } from "@/stores/categories.store";
 import { useWarehousesStore } from "@/stores/warehouses.store";
+import { MOVEMENT_LABELS, MOVEMENT_COLORS, MovementType } from "@/stores/movements.store";
 import { ConfirmModal } from "@/components/ui/confirm-modal";
 import {
   Button,
@@ -38,12 +39,13 @@ export default function ProductoDetallePage() {
     selectedProduct, inventory, totalStock, loading, error,
     fetchProduct, fetchInventory, updateProduct,
     addToLocation, updateQuantity, removeFromLocation,
+    fetchTimeline, fetchSuggestedLocations,
     clearError, clearSelected,
   } = useProductsStore();
   const { categories, fetchCategories } = useCategoriesStore();
   const { warehouses, locations, fetchWarehouses, fetchLocations } = useWarehousesStore();
 
-  const [tab, setTab] = useState<"info" | "inventory">("inventory");
+  const [tab, setTab] = useState<"info" | "inventory" | "timeline">("inventory");
   const [editing, setEditing] = useState(false);
   const [editData, setEditData] = useState<Record<string, unknown>>({});
 
@@ -59,6 +61,15 @@ export default function ProductoDetallePage() {
 
   const [removeId, setRemoveId] = useState<string | null>(null);
 
+  // Timeline
+  const [timeline, setTimeline] = useState<any[]>([]);
+  const [timelineType, setTimelineType] = useState("");
+  const [timelineFrom, setTimelineFrom] = useState("");
+  const [timelineTo, setTimelineTo] = useState("");
+
+  // Suggestions
+  const [suggestions, setSuggestions] = useState<any[]>([]);
+
   useEffect(() => {
     fetchProduct(id);
     fetchInventory(id);
@@ -68,8 +79,23 @@ export default function ProductoDetallePage() {
   }, [id, fetchProduct, fetchInventory, fetchCategories, fetchWarehouses, clearSelected]);
 
   useEffect(() => {
-    if (addWarehouseId) fetchLocations(addWarehouseId);
-  }, [addWarehouseId, fetchLocations]);
+    if (addWarehouseId) {
+      fetchLocations(addWarehouseId);
+      fetchSuggestedLocations(id, addWarehouseId).then(setSuggestions);
+    } else {
+      setSuggestions([]);
+    }
+  }, [addWarehouseId, fetchLocations, fetchSuggestedLocations, id]);
+
+  useEffect(() => {
+    if (tab === "timeline") {
+      fetchTimeline(id, {
+        type: timelineType || undefined,
+        from: timelineFrom || undefined,
+        to: timelineTo || undefined,
+      }).then(setTimeline);
+    }
+  }, [tab, id, timelineType, timelineFrom, timelineTo, fetchTimeline]);
 
   function startEdit() {
     if (!selectedProduct) return;
@@ -157,10 +183,11 @@ export default function ProductoDetallePage() {
       <Tabs
         tabs={[
           { key: "inventory", label: `Inventario (${inventory.length})` },
+          { key: "timeline", label: "Historial" },
           { key: "info", label: "Informacion" },
         ]}
         active={tab}
-        onChange={(key) => setTab(key as "info" | "inventory")}
+        onChange={(key) => setTab(key as "info" | "inventory" | "timeline")}
       />
 
       {tab === "inventory" && (
@@ -171,19 +198,40 @@ export default function ProductoDetallePage() {
           </div>
 
           {showAdd && (
-            <div className={styles.addForm}>
-              <select value={addWarehouseId} onChange={(e) => { setAddWarehouseId(e.target.value); setAddLocationId(""); }} className={styles.select}>
-                <option value="">Almacen...</option>
-                {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-              </select>
-              <select value={addLocationId} onChange={(e) => setAddLocationId(e.target.value)} className={styles.select} disabled={!addWarehouseId}>
-                <option value="">Ubicacion...</option>
-                {availableLocations.map((l) => <option key={l.id} value={l.id}>{l.code} - {l.label}</option>)}
-              </select>
-              <input type="number" min={1} value={addQty} onChange={(e) => setAddQty(+e.target.value)} className={styles.selectSmall} />
-              <Button variant="primary" size="sm" onClick={handleAddToLocation} disabled={!addLocationId}>Asignar</Button>
-              <Button variant="secondary" size="sm" onClick={() => setShowAdd(false)}>Cancelar</Button>
-            </div>
+            <>
+              <div className={styles.addForm}>
+                <select value={addWarehouseId} onChange={(e) => { setAddWarehouseId(e.target.value); setAddLocationId(""); }} className={styles.select}>
+                  <option value="">Almacen...</option>
+                  {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+                </select>
+                <select value={addLocationId} onChange={(e) => setAddLocationId(e.target.value)} className={styles.select} disabled={!addWarehouseId}>
+                  <option value="">Ubicacion...</option>
+                  {availableLocations.map((l) => <option key={l.id} value={l.id}>{l.code} - {l.label}</option>)}
+                </select>
+                <input type="number" min={1} value={addQty} onChange={(e) => setAddQty(+e.target.value)} className={styles.selectSmall} />
+                <Button variant="primary" size="sm" onClick={handleAddToLocation} disabled={!addLocationId}>Asignar</Button>
+                <Button variant="secondary" size="sm" onClick={() => setShowAdd(false)}>Cancelar</Button>
+              </div>
+              {suggestions.length > 0 && addWarehouseId && (
+                <div className={styles.suggestionsBox}>
+                  <span className={styles.suggestionsTitle}>Ubicaciones sugeridas:</span>
+                  <div className={styles.suggestionsRow}>
+                    {suggestions.map((s: any) => (
+                      <button
+                        key={s.id}
+                        className={styles.suggestionChip}
+                        onClick={() => setAddLocationId(s.id)}
+                        style={{ borderColor: addLocationId === s.id ? "#2563eb" : "#ddd", backgroundColor: addLocationId === s.id ? "#eff6ff" : "#fff" }}
+                      >
+                        <code>{s.code}</code>
+                        <span className={styles.suggestionScore}>{s.score}pts</span>
+                        {s.reasons.length > 0 && <span className={styles.suggestionReasons}>{s.reasons[0]}</span>}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
           )}
 
           <TableWrapper>
@@ -268,6 +316,48 @@ export default function ProductoDetallePage() {
               {p.description && <div className={styles.infoGridFullWidth}><span className={styles.infoLabel}>Descripcion</span><p style={{ margin: "4px 0 0", fontSize: "14px" }}>{p.description}</p></div>}
             </div>
           )}
+        </Card>
+      )}
+
+      {tab === "timeline" && (
+        <Card className={styles.section}>
+          <h2 className={styles.sectionTitle}>Historial del producto</h2>
+          <div className={styles.timelineFilters}>
+            <select value={timelineType} onChange={(e) => setTimelineType(e.target.value)} className={styles.select}>
+              <option value="">Todos los tipos</option>
+              {Object.entries(MOVEMENT_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
+            </select>
+            <input type="date" value={timelineFrom} onChange={(e) => setTimelineFrom(e.target.value)} className={styles.select} />
+            <input type="date" value={timelineTo} onChange={(e) => setTimelineTo(e.target.value)} className={styles.select} />
+          </div>
+          <div className={styles.timeline}>
+            {timeline.map((m: any) => (
+              <div key={m.id} className={styles.timelineEntry}>
+                <div className={styles.timelineDot} style={{ backgroundColor: MOVEMENT_COLORS[m.type as MovementType] || "#888" }} />
+                <div className={styles.timelineContent}>
+                  <div className={styles.timelineHeader}>
+                    <span className={styles.timelineBadge} style={{ color: MOVEMENT_COLORS[m.type as MovementType], backgroundColor: (MOVEMENT_COLORS[m.type as MovementType] || "#888") + "15" }}>
+                      {MOVEMENT_LABELS[m.type as MovementType] || m.type}
+                    </span>
+                    <span className={styles.timelineDate}>
+                      {new Date(m.created_at).toLocaleString("es-ES", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}
+                    </span>
+                  </div>
+                  <div className={styles.timelineDetails}>
+                    {m.warehouse_name && <span>{m.warehouse_name}</span>}
+                    {m.location_code && <span><code>{m.location_code}</code></span>}
+                    {m.quantity != null && <span>Cantidad: {m.quantity}</span>}
+                    {m.previous_quantity != null && <span>(antes: {m.previous_quantity})</span>}
+                  </div>
+                  {m.notes && <p className={styles.timelineNotes}>{m.notes}</p>}
+                  {m.user_full_name && <span className={styles.timelineUser}>por {m.user_full_name}</span>}
+                </div>
+              </div>
+            ))}
+            {timeline.length === 0 && <p className={styles.timelineEmpty}>Sin movimientos registrados</p>}
+          </div>
         </Card>
       )}
 

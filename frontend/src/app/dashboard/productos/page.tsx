@@ -138,7 +138,8 @@ export default function ProductosPage() {
                 <Th>Categoria</Th>
                 <Th>Precio</Th>
                 <Th>Unidad</Th>
-                <Th>Stock min</Th>
+                <Th align="right">Stock</Th>
+                <Th align="right">Disponible</Th>
                 <Th align="right">Acciones</Th>
               </tr>
             </thead>
@@ -154,7 +155,22 @@ export default function ProductosPage() {
                   <Td>{p.categories?.name || "—"}</Td>
                   <Td>{p.price.toFixed(2)} &euro;</Td>
                   <Td>{p.unit}</Td>
-                  <Td>{p.min_stock}</Td>
+                  <Td align="right">
+                    <span style={{ fontWeight: 700 }}>{p.total_stock}</span>
+                    {p.reserved_stock > 0 && (
+                      <span style={{ fontSize: "11px", color: "#d97706", marginLeft: "4px" }}>({p.reserved_stock} res.)</span>
+                    )}
+                  </Td>
+                  <Td align="right">
+                    <span style={{
+                      fontWeight: 700,
+                      color: p.min_stock > 0 && p.available_stock < p.min_stock ? "#dc2626"
+                        : p.max_stock > 0 && p.available_stock > p.max_stock ? "#d97706"
+                        : "#16a34a"
+                    }}>
+                      {p.available_stock}
+                    </span>
+                  </Td>
                   <Td align="right">
                     <Button
                       variant="secondary"

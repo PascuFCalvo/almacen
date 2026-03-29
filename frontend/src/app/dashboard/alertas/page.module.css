@@ -1,0 +1,88 @@
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.summaryCard {
+  text-align: center;
+}
+
+.summaryNumber {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.summaryLabel {
+  font-size: 13px;
+  color: #888;
+  margin: 0;
+}
+
+.filterRow {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.alertBadge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.productName {
+  font-weight: 600;
+  color: #111;
+}
+
+.sku {
+  font-family: monospace;
+  font-size: 13px;
+  color: #666;
+}
+
+.category {
+  font-size: 12px;
+  color: #888;
+}
+
+.stockCell {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.thresholdCell {
+  font-size: 13px;
+  color: #666;
+}
+
+.diffCell {
+  font-weight: 700;
+}
+
+.loading {
+  text-align: center;
+  color: #888;
+  padding: 40px;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.emptyText {
+  color: #888;
+  font-size: 14px;
+}

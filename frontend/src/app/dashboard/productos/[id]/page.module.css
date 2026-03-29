@@ -130,6 +130,137 @@
   margin-bottom: 2px;
 }
 
+/* Suggestions */
+.suggestionsBox {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.suggestionsTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #555;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.suggestionsRow {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.suggestionChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 2px solid #ddd;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  transition: border-color 0.15s;
+  min-width: 80px;
+}
+
+.suggestionChip:hover {
+  border-color: #2563eb;
+}
+
+.suggestionScore {
+  font-size: 10px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.suggestionReasons {
+  font-size: 10px;
+  color: #2563eb;
+  margin-top: 1px;
+}
+
+/* Timeline */
+.timelineFilters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timelineEntry {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.timelineDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.timelineContent {
+  flex: 1;
+}
+
+.timelineHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.timelineBadge {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.timelineDate {
+  font-size: 12px;
+  color: #999;
+}
+
+.timelineDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #555;
+}
+
+.timelineNotes {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #888;
+  font-style: italic;
+}
+
+.timelineUser {
+  font-size: 11px;
+  color: #aaa;
+}
+
+.timelineEmpty {
+  text-align: center;
+  color: #888;
+  padding: 30px 0;
+  font-size: 14px;
+}
+
 .loadingText {
   text-align: center;
   color: #888;

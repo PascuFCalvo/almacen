@@ -13,6 +13,7 @@ export interface Product {
   weight: number | null;
   dimensions: string | null;
   min_stock: number;
+  max_stock: number;
   image_url: string | null;
   created_at: string;
   updated_at: string;
@@ -32,6 +33,7 @@ export interface CreateProductDto {
   weight?: number;
   dimensions?: string;
   min_stock?: number;
+  max_stock?: number;
   image_url?: string;
 }
 

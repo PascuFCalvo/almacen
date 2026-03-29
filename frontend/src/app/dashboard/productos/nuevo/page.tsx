@@ -37,13 +37,14 @@ export default function NuevoProductoPage() {
   const [weight, setWeight] = useState("");
   const [dimensions, setDimensions] = useState("");
   const [minStock, setMinStock] = useState(0);
+  const [maxStock, setMaxStock] = useState(0);
 
   useEffect(() => { fetchCategories(); }, [fetchCategories]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const data: Record<string, unknown> = {
-      sku, name, price, unit, min_stock: minStock,
+      sku, name, price, unit, min_stock: minStock, max_stock: maxStock,
       ...(barcode && { barcode }),
       ...(description && { description }),
       ...(categoryId && { category_id: categoryId }),
@@ -84,6 +85,7 @@ export default function NuevoProductoPage() {
             <Input label="Peso (kg)" type="number" step="0.001" value={weight} onChange={(e) => setWeight(e.target.value)} />
             <Input label="Dimensiones" value={dimensions} onChange={(e) => setDimensions(e.target.value)} placeholder="10x20x30 mm" />
             <Input label="Stock minimo" type="number" min="0" value={minStock} onChange={(e) => setMinStock(+e.target.value)} />
+            <Input label="Stock maximo" type="number" min="0" value={maxStock} onChange={(e) => setMaxStock(+e.target.value)} />
           </FormGrid>
 
           <Field fullWidth>
